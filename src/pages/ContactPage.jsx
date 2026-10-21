@@ -11,6 +11,7 @@ const contactMethods = [
   { label: 'Bluesky', value: '@akshaits.bsky.social', href: 'https://bsky.app/profile/akshaits.bsky.social' },
   { label: 'Instagram', value: '@akshaiiii.i', href: 'https://www.instagram.com/akshaiiii.i/' },
   { label: 'LinkedIn', value: 'Akshai T S', href: 'https://www.linkedin.com/in/akshai-t-s' },
+  { label: 'GitHub', value: '@txngerine', href: 'https://github.com/txngerine' },
 ];
 
 const staggerContainer = {

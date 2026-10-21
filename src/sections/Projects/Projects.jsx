@@ -6,27 +6,27 @@ import SplitText from '../../components/Shared/SplitText';
 const projects = [
   {
     title: 'NTunes',
-    categories: ['Flutter', 'Music Streaming', 'Nothing OS Inspired UI'],
-    image: 'https://images.unsplash.com/photo-1614064016629-28c92850937a?q=80&w=1200&auto=format&fit=crop',
-    link: '#'
+    categories: ['Flutter', 'Music Streaming', 'GetX'],
+    image: '/images/projects/ntunes.webp',
+    link: 'https://ntunes.vercel.app'
   },
   {
-    title: 'AttendGo',
-    categories: ['Flutter', 'Attendance Management', 'Firebase'],
-    image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=1200&auto=format&fit=crop',
-    link: '#'
+    title: 'ZON',
+    categories: ['Flutter', 'Download Manager', 'Desktop'],
+    image: '/images/projects/zon.webp',
+    link: 'https://zon-zeta.vercel.app'
   },
   {
-    title: 'Korlinks',
-    categories: ['Flutter', 'Business Networking Platform', 'API Integration'],
-    image: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=1200&auto=format&fit=crop',
-    link: '#'
+    title: 'Living Particles',
+    categories: ['JavaScript', 'HTML Canvas', 'Generative Art'],
+    image: '/images/projects/living-particles.webp',
+    link: 'https://livingparticles.vercel.app'
   },
   {
-    title: 'PinWalls',
-    categories: ['Flutter', 'Social Platform', 'Firebase'],
-    image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1200&auto=format&fit=crop',
-    link: '#'
+    title: 'Eve',
+    categories: ['MERN Stack', 'Voice Assistant', 'Android'],
+    image: '/images/projects/eve.webp',
+    link: 'https://github.com/txngerine/puffs'
   }
 ];
 
@@ -68,6 +68,8 @@ const Projects = () => {
           <a
             key={index}
             href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             className="sticky top-[10vh] w-[100%] lg:w-[65vw] h-[80vh] rounded-[15px] overflow-hidden group block mb-24 last:mb-0 shadow-2xl"
           >
             <img 

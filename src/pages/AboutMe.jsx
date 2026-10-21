@@ -31,6 +31,10 @@ const skills = [
   { name: 'Postman', level: 3 },
   { name: 'Riverpod', level: 4 },
   { name: 'Bloc', level: 4 },
+  { name: 'GetX', level: 4 },
+  { name: 'Provider', level: 4 },
+  { name: 'Supabase', level: 4 },
+  { name: 'Hive', level: 4 },
 ];
 
 const experience = [
@@ -38,7 +42,7 @@ const experience = [
     period: 'Jan 2025 — Present',
     role: 'Senior Flutter Developer',
     company: 'CodeCarrots Technologies',
-    description: 'Leading the development of scalable cross-platform applications using Flutter. Working closely with designers, backend developers, and stakeholders to deliver high-quality mobile experiences while focusing on performance, architecture, maintainability, and user experience.',
+    description: 'Shipping and maintaining 20+ Flutter apps across Android, iOS, Windows, and macOS. Building reusable, responsive UI for phones, tablets, and desktops, integrating REST APIs, Firebase, and Supabase with Hive for offline storage, and architecting state with BLoC, Riverpod, Provider, and GetX. Coordinating designers and backend developers in GitLab from planning to launch.',
   },
   {
     period: 'Jun 2024 — Dec 2024',
@@ -49,13 +53,13 @@ const experience = [
   {
     period: 'Dec 2023 — May 2024',
     role: 'Flutter Developer Intern',
-    company: '',
-    description: 'Started my professional journey in the industry by working on real-world Flutter applications. Gained hands-on experience in mobile development, state management, API integration, debugging, and modern development workflows.',
+    company: 'Luminar Technolab',
+    description: 'Started my professional journey in the industry by delivering real-world Flutter apps integrating REST APIs and Firebase, with Hive storage and Provider state. Contributed to peer code reviews, debugging, and testing in a team Git workflow.',
   },
   {
     period: '2020 — 2023',
-    role: 'Computer Science Student & Aspiring Developer',
-    company: '',
+    role: 'Diploma in Computer Engineering',
+    company: 'Government Polytechnic College, Nedumkandam',
     description: 'While pursuing my studies, I dedicated much of my time to learning software development and building personal projects. During this period, I discovered Flutter, developed a strong passion for mobile application development, explored full-stack technologies, and laid the foundation for my career as a developer. Through continuous learning, experimentation, and project building, I gained practical experience with Flutter, Firebase, JavaScript, React, Node.js, and modern software development practices.',
   },
 ];

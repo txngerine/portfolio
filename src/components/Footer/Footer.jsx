@@ -36,7 +36,7 @@ const Footer = () => {
               </p>
             </div>
             <div className="flex-1 flex flex-col md:flex-row flex-wrap gap-[0.75rem] tb:gap-[3rem]">
-              {[['Bluesky', 'https://bsky.app/profile/akshaits.bsky.social'], ['Instagram', 'https://www.instagram.com/akshaiiii.i/'], ['LinkedIn', 'https://www.linkedin.com/in/akshai-t-s']].map(([name, url]) => (
+              {[['Bluesky', 'https://bsky.app/profile/akshaits.bsky.social'], ['Instagram', 'https://www.instagram.com/akshaiiii.i/'], ['LinkedIn', 'https://www.linkedin.com/in/akshai-t-s'], ['GitHub', 'https://github.com/txngerine']].map(([name, url]) => (
                 <a
                   key={name}
                   href={url}
