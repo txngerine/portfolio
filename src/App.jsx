@@ -12,8 +12,10 @@ import Preloader from './components/Shared/Preloader';
 import AboutMe from './pages/AboutMe';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
+import ProjectDetail from './pages/ProjectDetail';
 const Portfolio = () => {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -21,7 +23,7 @@ const Portfolio = () => {
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1,
-      smoothTouch: false,
+      syncTouch: false,
       touchMultiplier: 2,
     });
 
@@ -60,6 +62,7 @@ function App() {
         <Route path="/" element={<Portfolio />} />
         <Route path="/about-me" element={<AboutMe />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
     </BrowserRouter>

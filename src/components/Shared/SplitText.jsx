@@ -9,9 +9,9 @@ const SplitText = ({ text, className = "", delay = 0 }) => {
   const words = text.split(" ");
 
   return (
-    <div ref={ref} className={`flex flex-wrap ${className}`}>
+    <div ref={ref} className={`flex flex-wrap ${className}`} role="text" aria-label={text}>
       {words.map((word, wordIndex) => (
-        <span key={wordIndex} className="inline-block whitespace-nowrap overflow-hidden mr-[0.3em]">
+        <span key={wordIndex} aria-hidden="true" className="inline-block whitespace-nowrap overflow-hidden mr-[0.3em]">
           {word.split("").map((char, charIndex) => (
             <motion.span
               key={charIndex}
@@ -19,7 +19,7 @@ const SplitText = ({ text, className = "", delay = 0 }) => {
               animate={isInView ? (shouldReduceMotion ? { opacity: 1 } : { y: 0 }) : {}}
               transition={{
                 duration: shouldReduceMotion ? 0.3 : 0.6,
-                delay: shouldReduceMotion ? 0 : delay + (wordIndex * 0.015) + (charIndex * 0.003),
+                delay: shouldReduceMotion ? 0 : delay + (wordIndex * 0.05) + (charIndex * 0.008),
                 ease: shouldReduceMotion ? "easeOut" : [0.16, 1, 0.3, 1]
               }}
               className="inline-block"

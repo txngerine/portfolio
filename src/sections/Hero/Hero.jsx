@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ImageTrail from './ImageTrail';
 
@@ -7,16 +6,7 @@ const heroTagline = "Creating things worth loving.";
 const heroSubline = "Mobile • Web • Product";
 
 const Hero = () => {
-  const marqueeRef = useRef(null);
-  const marqueeContentRef = useRef(null);
-
-  useEffect(() => {
-    // Duplicate the marquee text to allow seamless loop
-    const content = marqueeContentRef.current;
-    if (content) {
-      content.innerHTML += content.innerHTML;
-    }
-  }, []);
+  const marqueeLine = `\u00A0${Array(15).fill(marqueeText).join(' ')}\u00A0`;
 
   return (
     <section className="HeroSection_hero__RIkBF relative">
@@ -24,18 +14,18 @@ const Hero = () => {
       <ImageTrail />
 
       {/* Background Marquee Text */}
-      <div className="HeroSection_marquee__Nyhd4" ref={marqueeRef}>
+      <div className="HeroSection_marquee__Nyhd4" aria-hidden="true">
         <motion.div 
           className="HeroSection_content__yt03e" 
-          ref={marqueeContentRef}
           animate={{ x: "-50%" }}
           transition={{
             repeat: Infinity,
-            duration: 450, // slow marquee duration matching original
+            duration: 90,
             ease: "linear"
           }}
         >
-          &nbsp;{Array(15).fill(marqueeText).join(" ")}&nbsp;
+          <span>{marqueeLine}</span>
+          <span>{marqueeLine}</span>
         </motion.div>
       </div>
 

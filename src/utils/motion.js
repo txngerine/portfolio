@@ -92,3 +92,11 @@ export const buttonHover = {
 export const buttonTap = {
   scale: 0.98
 };
+
+// Motion tokens — use these instead of ad-hoc durations/easings
+export const duration = { fast: 0.25, base: 0.5, slow: 0.9 };
+export const ease = {
+  out: [0.16, 1, 0.3, 1],     // entrances
+  in: [0.7, 0, 0.84, 0],      // exits
+  inOut: [0.65, 0, 0.35, 1],  // moves / morphs
+};

@@ -5,6 +5,9 @@ const ImageTrail = () => {
   const mousePos = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
 
   useEffect(() => {
+    // Skip the effect entirely on touch devices and for reduced-motion users
+    if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return undefined;
+
     const handleMouseMove = (e) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
     };
@@ -32,6 +35,7 @@ const ImageTrail = () => {
     }));
 
     let animationFrameId;
+    let running = true;
 
     const renderLoop = () => {
       imgTransforms.forEach((trans, idx) => {
@@ -49,12 +53,30 @@ const ImageTrail = () => {
         }
       });
 
-      animationFrameId = requestAnimationFrame(renderLoop);
+      animationFrameId = running ? requestAnimationFrame(renderLoop) : 0;
     };
+
+    // Pause the loop when the hero is off-screen or the tab is hidden
+    let inView = true;
+    const sync = () => {
+      const shouldRun = inView && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        renderLoop();
+      } else if (!shouldRun) {
+        running = false;
+      }
+    };
+    const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+    io.observe(trailRef.current);
+    document.addEventListener('visibilitychange', sync);
 
     renderLoop();
 
     return () => {
+      running = false;
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
@@ -73,12 +95,13 @@ const ImageTrail = () => {
             <img 
               key={idx}
               className="trail__img" 
-              src="/images/heroimg2.png" 
+              src="/images/heroimg2-trail.jpg" 
               style={{ opacity, aspectRatio: '1600/2192' }}
-              alt="trail element"
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
+              alt=""
+              aria-hidden="true"
+              loading={idx === 8 ? "eager" : "lazy"}
+              fetchpriority={idx === 8 ? "high" : "low"}
+              decoding="async"
             />
           );
         })}

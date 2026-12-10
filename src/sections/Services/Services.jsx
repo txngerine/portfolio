@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform, useMotionTemplate, useReducedMotion } from 'framer-motion';
 import Button from '../../components/Buttons/Button';
 import SplitText from '../../components/Shared/SplitText';
 
@@ -27,36 +27,56 @@ const services = [
 ];
 
 
+// Scroll choreography (progress 0 -> 1 across the pinned section):
+//   0 - 0.25   deck "deals" out: cards spread from a messy stack into a fanned row
+//   0.40 -     cards flip one after another (staggered), straightening as they turn
+const STACK_ROTATE = [-4, 3, -2, 5];
+const STACK_Y = [0, -6, -12, -18];
+const SPREAD_END = 0.25;
+const FLIP_START = 0.4;
+const FLIP_STAGGER = 0.07;
+const FLIP_LENGTH = 0.25;
+
 const ServiceCard = ({ service, index, scrollYProgress }) => {
   const shouldReduceMotion = useReducedMotion();
-  const xFinal = (index - 1.5) * 25; // -37.5vw, -12.5vw, 12.5vw, 37.5vw
-  const rotateFinal = (index - 1.5) * 10; // -15deg, -5deg, 5deg, 15deg
+  const xFinal = (index - 1.5) * 25; // vw offsets: -37.5, -12.5, 12.5, 37.5
+  const rotateFinal = (index - 1.5) * 10; // -15, -5, 5, 15 deg
+  const flipStart = FLIP_START + index * FLIP_STAGGER;
+  const flipEnd = flipStart + FLIP_LENGTH;
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0vw", shouldReduceMotion ? "0vw" : `${xFinal}vw`]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : rotateFinal]);
+  const x = useTransform(scrollYProgress, [0, SPREAD_END], ['0vw', `${xFinal}vw`]);
+  const yStack = useTransform(scrollYProgress, [0, SPREAD_END], [STACK_Y[index], 0]);
+  const rotate = useTransform(
+    scrollYProgress,
+    [0, SPREAD_END, flipStart, flipEnd],
+    [STACK_ROTATE[index], rotateFinal, rotateFinal, 0]
+  );
+  const flip = useTransform(scrollYProgress, [flipStart, flipEnd], [0, 180]);
+  const y = useMotionTemplate`calc(-50% + ${yStack}px)`;
+
+  const style = shouldReduceMotion
+    ? { x: `${xFinal}vw`, rotate: 0, y: '-50%' }
+    : { x, rotate, y };
 
   return (
     <motion.div
-      style={{ x, rotate, xOrigin: "50%", y: "-50%" }}
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[22vw] h-[65vh] group cursor-pointer"
+      style={style}
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[22vw] h-[65vh]"
     >
-      {/* Floating wrapper */}
-      <motion.div
-        animate={shouldReduceMotion ? {} : { y: ["-5%", "5%", "-5%"] }}
-        transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: index * 0.2 }}
-        className="w-full h-full relative perspective-1000"
-      >
-        {/* Flipping wrapper (CSS driven) */}
-        <div className="w-full h-full relative preserve-3d transition-transform duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:[transform:rotateY(180deg)]">
+      <div className="w-full h-full relative perspective-1000">
+        <motion.div
+          style={{ rotateY: shouldReduceMotion ? 180 : flip }}
+          className="w-full h-full relative preserve-3d will-change-transform"
+        >
           {/* Front */}
           <div className="absolute inset-0 backface-hidden bg-[#131313] rounded-[15px] overflow-hidden">
-            <img 
-              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop" 
-              className="w-full h-full object-cover opacity-50" 
-              alt="card bg" 
+            <img
+              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop"
+              className="w-full h-full object-cover opacity-50"
+              alt=""
             />
           </div>
-          
+
           {/* Back */}
           <div className="absolute inset-0 backface-hidden [transform:rotateY(180deg)] bg-[#131313] rounded-[15px] p-8 flex flex-col justify-between">
             <div>
@@ -73,8 +93,8 @@ const ServiceCard = ({ service, index, scrollYProgress }) => {
               {service.number}
             </h2>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </motion.div>
   );
 };
@@ -86,7 +106,7 @@ const Services = () => {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start center", "end end"]
+    offset: ["start start", "end end"]
   });
 
   return (
@@ -118,7 +138,7 @@ const Services = () => {
         </div>
       </div>
 
-      <div ref={containerRef} className="relative h-[200vh] w-full hidden md:block perspective-1000 mt-20">
+      <div ref={containerRef} className="relative h-[400vh] w-full hidden md:block mt-20">
         <div className="sticky top-0 h-screen w-full flex items-center justify-center">
           {services.map((service, index) => (
             <ServiceCard

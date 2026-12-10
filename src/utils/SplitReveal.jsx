@@ -1,18 +1,20 @@
 import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { premiumEase } from './motion';
 
 const SplitReveal = ({ text, as: Tag = 'h2', className = '', once = true }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, amount: 0.3 });
 
+  const reduce = useReducedMotion();
   const chars = text.split('');
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} aria-label={text}>
       {chars.map((char, i) => (
         <span
           key={i}
+          aria-hidden="true"
           className="inline-block overflow-hidden"
           style={{
             whiteSpace: char === ' ' ? 'normal' : 'nowrap',
@@ -25,7 +27,7 @@ const SplitReveal = ({ text, as: Tag = 'h2', className = '', once = true }) => {
             animate={isInView ? { y: 0 } : { y: '100%' }}
             transition={{
               duration: 0.6,
-              delay: i * 0.03,
+              delay: reduce ? 0 : Math.min(i * 0.02, 0.5),
               ease: premiumEase,
             }}
           >

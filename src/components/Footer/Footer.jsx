@@ -9,7 +9,7 @@ const Footer = () => {
               <p className="text-[0.8rem] md:text-[1rem] leading-[1.2] tracking-[0.05rem] uppercase font-light">
                 Based in Kochi, Kerala, India
               </p>
-              <a href="mailto:akshaits4@gmail.com" className="block mt-3 md:mt-4 text-[0.7rem] tracking-[0.1rem] uppercase w-fit hover:text-[var(--brand)] transition-colors duration-700">
+              <a href="mailto:akshaits4@gmail.com" className="block mt-3 md:mt-4 text-[0.7rem] tracking-[0.1rem] uppercase w-fit hover:text-[var(--brand)] transition-colors duration-300">
                 akshaits4@gmail.com
               </a>
             </div>
@@ -19,7 +19,7 @@ const Footer = () => {
                 <a
                   key={label}
                   href={href}
-                  className="text-[1.8rem] md:text-[2.2rem] lg:text-[2.75rem] font-light uppercase leading-[0.9] hover:text-[var(--brand)] transition-colors duration-700"
+                  className="text-[1.8rem] md:text-[2.2rem] lg:text-[2.75rem] font-light uppercase leading-[0.9] hover:text-[var(--brand)] transition-colors duration-300"
                 >
                   {label}
                 </a>
@@ -42,7 +42,7 @@ const Footer = () => {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[0.7rem] tracking-[0.1rem] uppercase hover:text-[var(--brand)] transition-colors duration-700"
+                  className="text-[0.7rem] tracking-[0.1rem] uppercase hover:text-[var(--brand)] transition-colors duration-300"
                 >
                   {name}
                 </a>

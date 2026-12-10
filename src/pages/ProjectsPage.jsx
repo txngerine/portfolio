@@ -5,63 +5,8 @@ import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
 import SplitText from '../components/Shared/SplitText';
 import Button from '../components/Buttons/Button';
-
-const projects = [
-  {
-    title: 'NTunes',
-    tagline: 'Music Streaming, Wherever You Are',
-    description: 'A cross-platform music streaming app on 5 platforms that pulls from YouTube Music with a Piped fallback. Features a redesigned player and artist screens with smooth animations, real-time synced lyrics with Malayalam, Tamil and Hindi transliteration, and a built-in equalizer.',
-    categories: ['Flutter', 'GetX', 'Hive'],
-    image: '/images/projects/ntunes.webp',
-    link: 'https://ntunes.vercel.app',
-    year: '2026',
-  },
-  {
-    title: 'ZON',
-    tagline: 'Every Download. One Quiet App.',
-    description: 'A desktop download manager for macOS, Windows and Linux. Splits files into up to 32 parallel parts and auto-resumes after crashes, and unifies video, audio and torrent downloads from 1000+ sites in one library. Backed by 9 automated test suites in CI and its own product website.',
-    categories: ['Flutter', 'Dart', 'Desktop'],
-    image: '/images/projects/zon.webp',
-    link: 'https://zon-zeta.vercel.app',
-    year: '2026',
-  },
-  {
-    title: 'Living Particles',
-    tagline: 'A Generative Portrait Experiment',
-    description: 'An interactive art piece that samples any photo into thousands of particles that breathe, drift and respond to your cursor across 5 visual modes. No frameworks, no build step: plain HTML, CSS and JavaScript on a full-screen canvas.',
-    categories: ['JavaScript', 'HTML Canvas', 'Generative Art'],
-    image: '/images/projects/living-particles.webp',
-    link: 'https://livingparticles.vercel.app',
-    year: '2026',
-  },
-  {
-    title: 'Eve',
-    tagline: 'A Voice Assistant With a Living Face',
-    description: 'A voice assistant with a realtime audio-reactive spectrogram as its face, understanding commands with its own rules and no AI service or API key. Built on the MERN stack, and also ships as a fully offline Android app that can open apps and send WhatsApp messages.',
-    categories: ['MERN Stack', 'Capacitor', 'Android'],
-    image: '/images/projects/eve.webp',
-    link: 'https://github.com/txngerine/puffs',
-    year: '2026',
-  },
-  {
-    title: 'EDITH',
-    tagline: 'Even Dead I\'m The Hero',
-    description: 'A privacy-first ephemeral messaging app with anonymous sign-in, daily identity rotation, self-destructing messages and media, a secret-code vault, ghost mode, screenshot detection and an emergency wipe.',
-    categories: ['Flutter', 'Supabase', 'Privacy'],
-    image: '/images/projects/edith.webp',
-    link: 'https://github.com/txngerine/edith',
-    year: '2026',
-  },
-  {
-    title: 'Intern Attendance',
-    tagline: 'Attendance Tracking for Interns',
-    description: 'A full-stack web platform for tracking intern attendance, with company-credential sign-in, self-registration for new interns and a separate Node.js backend.',
-    categories: ['React', 'Node.js', 'Attendance Management'],
-    image: '/images/projects/intern-attendance.webp',
-    link: 'https://internattendo-front.vercel.app',
-    year: '2026',
-  },
-];
+import { Link } from 'react-router-dom';
+import { projects } from '../data/projects';
 
 const staggerContainer = {
   hidden: {},
@@ -191,11 +136,11 @@ const ProjectsPage = () => {
                   transition={{ duration: 0.8, delay: i * 0.1, ease: [0.19, 1, 0.22, 1] }}
                   className="group relative w-full rounded-xl overflow-hidden"
                 >
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="block relative w-full h-[40vh] sm:h-[60vh] md:h-[70vh] overflow-hidden rounded-xl">
+                  <Link to={`/projects/${project.slug}`} className="block relative w-full h-[40vh] sm:h-[60vh] md:h-[70vh] overflow-hidden rounded-xl">
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-110"
+                      className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute bottom-0 left-0 w-full p-4 md:p-10">
@@ -223,7 +168,7 @@ const ProjectsPage = () => {
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                   <div className="mt-6 px-2">
                     <p className="text-[0.8rem] sm:text-[0.9rem] tracking-[0.05rem] uppercase font-light text-[#707070] leading-[1.2] max-w-[50rem]">
                       {project.description}

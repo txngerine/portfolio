@@ -2,68 +2,112 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import Button from '../../components/Buttons/Button';
 import SplitText from '../../components/Shared/SplitText';
+import { duration, ease } from '../../utils/motion';
 
-const aboutText = "I'm Akshay T.S, a Full Stack Developer who loves turning ideas into products people enjoy using. From mobile apps to web platforms, I build fast, modern, and meaningful digital experiences with Flutter, MERN, and Firebase—bringing creativity, technology, and a little bit of magic together in every project.";
+const lead = 'Turning ideas into products people enjoy using.';
+
+const body =
+  'I am a Full Stack Developer based in Kochi, Kerala, building and publishing mobile applications and web platforms for startups, businesses, and personal products. I focus on scalable, high-performance solutions that solve real-world problems.';
+
+const stats = [
+  { value: '30+', label: 'Applications shipped' },
+  { value: '3', label: 'Platforms: Android, iOS, Web' },
+  { value: 'Kochi', label: 'Kerala, India' },
+];
+
+const stack = ['Flutter', 'MERN Stack', 'Firebase', 'Node.js'];
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-10%' },
+  transition: { duration: duration.base, delay, ease: ease.out },
+});
 
 const About = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-20%" });
+  const isInView = useInView(ref, { once: true, margin: '-20%' });
 
   return (
-    <section id="about" className="p-4 md:p-8 min-h-screen relative w-full overflow-hidden flex items-center justify-center">
-      
-      {/* Background Image/Pattern */}
-      <div className="absolute inset-0 bg-[url('/images/overlay.webp')] bg-cover bg-center opacity-30 mix-blend-overlay pointer-events-none" />
+    <section id="about" className="relative w-full px-4 md:px-8 py-24 lg:py-32">
+      {/* Eyebrow row */}
+      <div
+        ref={ref}
+        className="flex items-center justify-between border-b border-[#252525] pb-6 mb-12 lg:mb-20"
+      >
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: duration.base, ease: ease.out }}
+          className="text-[0.7rem] tracking-[0.4rem] uppercase font-bold text-[var(--brand)]"
+        >
+          About
+        </motion.span>
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: duration.base, delay: 0.1 }}
+          className="text-[0.7rem] tracking-[0.2rem] uppercase text-[#707070]"
+        >
+          (01)
+        </motion.span>
+      </div>
 
-      <div className="relative w-full min-h-[calc(100vh-4rem)] p-8 md:p-16 lg:p-24 flex flex-col items-center justify-center text-center z-10 overflow-hidden rounded-[20px] border border-[#252525] hover:border-[var(--brand)]/20 transition-all duration-700">
-        
-        {/* Liquid glass background layers */}
-        <div className="absolute inset-0 bg-[rgba(20,20,20,0.6)] backdrop-blur-[60px] -webkit-backdrop-blur-[60px]" />
-        <motion.div
-          animate={{ rotate: [0, 360] }}
-          transition={{ repeat: Infinity, duration: 20, ease: 'linear' }}
-          className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] opacity-[0.03] pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle at 30% 50%, var(--brand) 0%, transparent 50%), radial-gradient(circle at 70% 50%, var(--brand-light) 0%, transparent 50%)',
-          }}
-        />
-        <motion.div
-          animate={{
-            x: ['-10%', '10%', '-10%'],
-            y: ['-10%', '10%', '-10%'],
-          }}
-          transition={{ repeat: Infinity, duration: 12, ease: 'easeInOut' }}
-          className="absolute inset-0 opacity-[0.04] pointer-events-none"
-          style={{
-            background: `radial-gradient(ellipse at 50% 50%, var(--brand) 0%, transparent 70%)`,
-          }}
-        />
-        
-        {/* Content */}
-        <div className="relative z-10">
-          <motion.div 
-            ref={ref}
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-[0.7rem] tracking-[0.4rem] uppercase font-bold text-[var(--brand)] mb-8"
-          >
-            About
-          </motion.div>
-          
-          <SplitText 
-            text={aboutText} 
-            className="text-[1.8rem] md:text-[2.2rem] lg:text-[2.75rem] font-light leading-[1.1] uppercase max-w-[68rem] text-[var(--primary)] mb-12 text-center justify-center" 
-            delay={0.2} 
-          />
+      {/* Statement */}
+      <SplitText
+        text={lead}
+        className="text-[2.5rem] md:text-[4rem] lg:text-[6.5rem] font-light uppercase leading-[0.9] tracking-[-0.02em] max-w-[78rem] text-[var(--primary)]"
+        delay={0.1}
+      />
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
+      {/* Details grid */}
+      <div className="mt-16 lg:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+        {/* Body + CTA */}
+        <div className="lg:col-span-6 lg:col-start-1">
+          <motion.p
+            {...fadeUp(0)}
+            className="text-[1rem] md:text-[1.25rem] leading-[1.35] font-light text-[#a0a0a0] max-w-[34rem]"
           >
+            {body}
+          </motion.p>
+          <motion.div {...fadeUp(0.15)} className="mt-10 w-fit">
             <Button href="/about-me">More About Me</Button>
           </motion.div>
+        </div>
+
+        {/* Stats + stack */}
+        <div className="lg:col-span-5 lg:col-start-8">
+          <ul>
+            {stats.map((s, i) => (
+              <motion.li
+                key={s.label}
+                {...fadeUp(i * 0.08)}
+                className="flex items-baseline justify-between gap-6 py-6 border-b border-dashed border-[#373737]"
+              >
+                <span className="text-[2.5rem] md:text-[3.2rem] leading-[0.9] font-light uppercase text-[var(--primary)]">
+                  {s.value}
+                </span>
+                <span className="text-[0.7rem] tracking-[0.1rem] uppercase text-[#707070] text-right">
+                  {s.label}
+                </span>
+              </motion.li>
+            ))}
+          </ul>
+
+          <motion.ul
+            {...fadeUp(0.3)}
+            aria-label="Core stack"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {stack.map((t) => (
+              <li
+                key={t}
+                className="text-[0.7rem] tracking-[0.1rem] uppercase px-4 py-3 rounded-[5px] border border-[#252525] text-[var(--primary)] transition-colors duration-300 hover:border-[var(--brand)] hover:text-[var(--brand)]"
+              >
+                {t}
+              </li>
+            ))}
+          </motion.ul>
         </div>
       </div>
     </section>

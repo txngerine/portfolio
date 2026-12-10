@@ -7,21 +7,21 @@ const Navbar = () => {
   return (
     <>
       <nav className="fixed top-0 left-0 w-full z-[1000] flex items-start justify-between py-[1.4rem] px-4 md:px-8 mix-blend-difference text-[var(--primary)] pointer-events-auto">
-        <a href="/" className="text-[0.8rem] dt:text-[1rem] font-['PPNeueMontreal-Medium'] tracking-wide uppercase hidden md:block hover:text-[var(--brand)] transition-colors duration-700">
-          Akshay T.S
+        <a href="/" aria-label="Akshay T.S, home" className="hidden md:block transition-opacity duration-300 hover:opacity-70">
+          <img src="/images/logo.png" alt="Akshay" className="h-[1.6rem] w-auto" width="120" height="32" />
         </a>
         
         <div 
           onClick={() => setIsOpen(!isOpen)}
           className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 cursor-pointer group pointer-events-auto"
         >
-          <div className="w-[140px] h-[5px] rounded-full bg-[var(--primary)] transition-all duration-700 group-hover:w-[160px]" />
+          <div className="w-[140px] h-[5px] rounded-full bg-[var(--primary)] transition-[width] duration-300 group-hover:w-[160px]" />
           <span className="text-[0.6rem] tracking-[0.07rem] uppercase">
             {isOpen ? 'Close' : 'Menu'}
           </span>
         </div>
 
-        <a href="/contact" className="text-[0.8rem] dt:text-[1rem] font-['PPNeueMontreal-Medium'] tracking-wide uppercase hidden md:block hover:text-[var(--brand)] transition-colors duration-700">
+        <a href="/contact" className="text-[0.8rem] dt:text-[1rem] font-['PPNeueMontreal-Medium'] tracking-wide uppercase hidden md:block hover:text-[var(--brand)] transition-colors duration-300">
           Contact
         </a>
       </nav>
@@ -43,7 +43,7 @@ const Navbar = () => {
                     <a
                       href={href}
                       onClick={() => setIsOpen(false)}
-                      className="text-[1.8rem] md:text-[2.75rem] font-light uppercase leading-[0.9] block opacity-100 transition-opacity duration-700 group-hover/list:opacity-30 hover:!opacity-100"
+                      className="text-[1.8rem] md:text-[2.75rem] font-light uppercase leading-[0.9] block opacity-100 transition-opacity duration-300 group-hover/list:opacity-30 hover:!opacity-100"
                     >
                       {item}
                     </a>

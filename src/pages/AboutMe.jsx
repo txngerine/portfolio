@@ -5,6 +5,8 @@ import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
 import SplitText from '../components/Shared/SplitText';
 import Button from '../components/Buttons/Button';
+import DownloadCV from '../components/Buttons/DownloadCV';
+import Story from '../sections/Story/Story';
 
 const stats = [
   { label: 'Applications Delivered', value: 20, suffix: '+' },
@@ -62,13 +64,6 @@ const experience = [
     company: 'Government Polytechnic College, Nedumkandam',
     description: 'While pursuing my studies, I dedicated much of my time to learning software development and building personal projects. During this period, I discovered Flutter, developed a strong passion for mobile application development, explored full-stack technologies, and laid the foundation for my career as a developer. Through continuous learning, experimentation, and project building, I gained practical experience with Flutter, Firebase, JavaScript, React, Node.js, and modern software development practices.',
   },
-];
-
-const storyParagraphs = [
-  'My journey into programming started during my teenage years, driven by a genuine passion for technology and creativity. I was fascinated by how ideas could be transformed into real products that people use every day. What began as curiosity quickly turned into countless hours of learning, experimenting, and building projects, constantly pushing myself to understand how great software is created.',
-  'In 2019, I discovered Flutter, and it completely changed the direction of my development journey. The ability to create beautiful, high-performance applications across multiple platforms from a single codebase instantly captured my attention. Beyond the technology itself, I was drawn to the idea of crafting experiences that felt intuitive, polished, and enjoyable for users. Since then, Flutter has remained at the core of my work, enabling me to build applications that combine performance, functionality, and thoughtful design.',
-  'As my experience grew, so did my interest in building complete digital products. This led me to explore backend development and the MERN ecosystem, where I gained a deeper understanding of modern web architecture and scalable application development. Working with MongoDB, Express.js, React, and Node.js allowed me to move beyond frontend experiences and create full-stack solutions, from APIs and databases to complex web platforms and business systems.',
-  'Over the years, I\'ve had the opportunity to work on a diverse range of products, including mobile applications, SaaS platforms, attendance management systems, social networks, business tools, and startup solutions. Every project has strengthened my belief that great products are built through a balance of technology, user experience, and attention to detail. Today, as an independent Full Stack Developer based in Kochi, Kerala, I specialize in building modern mobile and web experiences using Flutter, the MERN stack, Firebase, and other modern technologies. I enjoy being involved throughout the entire product lifecycle — from shaping ideas and designing architectures to development, deployment, and continuous improvement. What motivates me most is the ability to create products that make a meaningful impact. Technology is constantly evolving, and I embrace every opportunity to learn, improve, and push my craft further. For me, development is more than a profession — it\'s a passion that continues to inspire me to create things worth loving.',
 ];
 
 const staggerContainer = {
@@ -187,6 +182,14 @@ const AboutMe = () => {
             >
               Mobile • Web • Product
             </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+              className="mt-8"
+            >
+              <DownloadCV />
+            </motion.div>
           </div>
           <motion.div
             initial={{ opacity: 0 }}
@@ -202,159 +205,7 @@ const AboutMe = () => {
           </motion.div>
         </section>
 
-        {/* Story */}
-        <section className="w-full px-4 md:px-8 py-16 sm:py-32 relative">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--brand)]/20 to-transparent" />
-          <div className="max-w-[80rem] mx-auto">
-            <div className="flex items-center gap-4 mb-12">
-              <motion.div
-                initial={{ opacity: 0, scaleX: 0 }}
-                whileInView={{ opacity: 1, scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-                className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--brand)]/30 to-transparent origin-left"
-              />
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.6 }}
-                className="text-[0.7rem] tracking-[0.4rem] uppercase font-bold text-[var(--brand)] flex-shrink-0"
-              >
-                My Story
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, scaleX: 0 }}
-                whileInView={{ opacity: 1, scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-                className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--brand)]/30 to-transparent origin-right"
-              />
-            </div>
-            <div className="flex flex-col gap-20 md:gap-32">
-              {/* Row 1: Image left + text right */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-                className="flex flex-col md:flex-row items-center gap-10 md:gap-20"
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: '-10%' }}
-                  transition={{ duration: 0.8, delay: 0.15, ease: [0.19, 1, 0.22, 1] }}
-                  className="w-full md:w-[40%] flex-shrink-0"
-                >
-                  <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden group">
-                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand)]/5 to-transparent z-10 pointer-events-none" />
-                    <img
-                      src="/images/story.jpg"
-                      alt=""
-                      className="w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-105"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10 group-hover:ring-[var(--brand)]/30 transition-all duration-700 pointer-events-none" />
-                  </div>
-                </motion.div>
-                <div className="flex-1">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-10%' }}
-                    transition={{ duration: 0.6, delay: 0.3, ease: [0.19, 1, 0.22, 1] }}
-                  >
-                    <div className="flex items-center gap-3 mb-5">
-                      <span className="text-[0.5rem] tracking-[0.3rem] uppercase font-bold text-[var(--brand)]/60">01</span>
-                      <div className="h-px flex-1 bg-gradient-to-r from-[var(--brand)]/30 to-transparent" />
-                    </div>
-                    <p className="text-[clamp(0.85rem,1.3vw,1.1rem)] font-light leading-[1.9] text-[var(--primary)]/85">
-                      {storyParagraphs[0]}
-                    </p>
-                  </motion.div>
-                </div>
-              </motion.div>
-
-              {/* Row 2: Text left + image right */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-                className="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-20"
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: '-10%' }}
-                  transition={{ duration: 0.8, delay: 0.15, ease: [0.19, 1, 0.22, 1] }}
-                  className="w-full md:w-[40%] flex-shrink-0"
-                >
-                  <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden group">
-                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand)]/5 to-transparent z-10 pointer-events-none" />
-                    <img
-                      src="/images/story-2.jpg"
-                      alt=""
-                      className="w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-105"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10 group-hover:ring-[var(--brand)]/30 transition-all duration-700 pointer-events-none" />
-                  </div>
-                </motion.div>
-                <div className="flex-1">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-10%' }}
-                    transition={{ duration: 0.6, delay: 0.3, ease: [0.19, 1, 0.22, 1] }}
-                  >
-                    <div className="flex items-center gap-3 mb-5">
-                      <span className="text-[0.5rem] tracking-[0.3rem] uppercase font-bold text-[var(--brand)]/60">02</span>
-                      <div className="h-px flex-1 bg-gradient-to-r from-[var(--brand)]/30 to-transparent" />
-                    </div>
-                    <p className="text-[clamp(0.85rem,1.3vw,1.1rem)] font-light leading-[1.9] text-[var(--primary)]/85">
-                      {storyParagraphs[1]}
-                    </p>
-                  </motion.div>
-                </div>
-              </motion.div>
-
-              {/* Row 3: Remaining paragraphs full width */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-                className="max-w-[48rem] mx-auto"
-              >
-                <div className="flex items-center gap-3 mb-10">
-                  <div className="h-px flex-1 bg-gradient-to-l from-[var(--brand)]/30 to-transparent" />
-                  <span className="text-[0.5rem] tracking-[0.3rem] uppercase font-bold text-[var(--brand)]/60">03</span>
-                  <div className="h-px flex-1 bg-gradient-to-r from-[var(--brand)]/30 to-transparent" />
-                </div>
-                <div className="space-y-10">
-                  {storyParagraphs.slice(2).map((text, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-10%' }}
-                      transition={{ duration: 0.6, delay: i * 0.15, ease: [0.19, 1, 0.22, 1] }}
-                    >
-                      <p className="text-[clamp(0.85rem,1.3vw,1.1rem)] font-light leading-[1.9] text-[var(--primary)]/80">
-                        {text}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
+        <Story />
 
         {/* Stats */}
         <section className="w-full px-4 md:px-8 py-16 sm:py-32 border-t border-[#252525]">
@@ -417,7 +268,7 @@ const AboutMe = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-10%' }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="glass-panel p-4 sm:p-6 text-center group hover:border-[var(--brand)] transition-all duration-500"
+                  className="glass-panel p-4 sm:p-6 text-center group hover:border-[var(--brand)] transition-[box-shadow,filter,transform] duration-300"
                   style={{ borderRadius: '10px', background: 'rgba(45,45,45,0.349)', backdropFilter: 'blur(20px)' }}
                 >
                   <div className="text-[0.75rem] sm:text-[0.9rem] md:text-[1rem] tracking-[0.08rem] uppercase font-light group-hover:text-[var(--brand)] transition-colors duration-500 break-words">
@@ -427,7 +278,7 @@ const AboutMe = () => {
                     {[1, 2, 3, 4, 5].map((dot) => (
                       <div
                         key={dot}
-                        className={`w-[6px] h-[6px] rounded-full transition-all duration-500 ${
+                        className={`w-[6px] h-[6px] rounded-full transition-[box-shadow,filter,transform] duration-300 ${
                           dot <= skill.level
                             ? 'bg-[var(--brand)]'
                             : 'bg-[#353535]'
@@ -472,7 +323,7 @@ const AboutMe = () => {
                   >
                     <div className="absolute left-0 top-1 w-[15px] sm:w-[19px] h-[15px] sm:h-[19px] rounded-full bg-[var(--brand)] border-[3px] border-black z-10 transition-transform duration-500 group-hover:scale-125" />
                     <div
-                      className="glass-panel p-6 sm:p-8 transition-all duration-500 group-hover:border-[var(--brand)]/30"
+                      className="glass-panel p-6 sm:p-8 transition-[box-shadow,filter,transform] duration-300 group-hover:border-[var(--brand)]/30"
                       style={{ borderRadius: '12px', background: 'rgba(35,35,35,0.5)', backdropFilter: 'blur(20px)' }}
                     >
                       <div className="text-[0.65rem] sm:text-[0.6rem] md:text-[0.7rem] tracking-[0.3rem] uppercase font-bold text-[var(--brand)] mb-3">
@@ -512,8 +363,9 @@ const AboutMe = () => {
               <motion.h2 variants={fadeUp} className="text-[1.6rem] sm:text-[2.8rem] md:text-[4rem] lg:text-[5rem] font-light uppercase leading-[1.1] sm:leading-[0.85] max-w-[50rem] mx-auto mb-10">
                 Have a project in mind? Let's build something great.
               </motion.h2>
-              <motion.div variants={fadeUp}>
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button href="/contact">Start a Conversation</Button>
+                <DownloadCV />
               </motion.div>
             </motion.div>
           </div>
